@@ -12,6 +12,9 @@ const mongoose = require('mongoose');
 const mongoURI = process.env.MONGO_URI;
 const mongoDB = process.env.MONGO_DB;
 
+// Defense-in-depth against NoSQL operator injection in filters
+mongoose.set('sanitizeFilter', true);
+
 // Connect to MongoDB
 mongoose.connect(mongoURI, { dbName: mongoDB });
 
